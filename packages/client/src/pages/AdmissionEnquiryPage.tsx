@@ -21,15 +21,19 @@ import { IoLogoWhatsapp } from 'react-icons/io';
 import { decodeBase64Url } from '../utils/helpers';
 import AdmissionPaymentModal from '../components/admission/AdmissionPaymentModal';
 import {
+  ADMISSION_SESSIONS,
   AGASTY_DEFAULTS,
   AGASTY_ENDPOINTS,
   AGASTY_FEE_PORTAL_URL,
+  GENDER_OPTIONS,
   resolveAgastyId,
 } from '../config/agasty';
 
 const admissionFormSchema = z.object({
   studentName: z.string().min(1, 'Student name is required'),
   dob: z.string().min(1, 'Date of Birth is required'),
+  gender: z.string().min(1, 'Please select gender'),
+  session: z.string().min(1, 'Please select session'),
   religion: z.string().min(1, 'Religion is required'),
   fatherName: z.string().min(1, 'Father name is required'),
   fatherPhone: z
@@ -139,6 +143,8 @@ const AdmissionEnquiryPage: React.FC = () => {
     defaultValues: {
       studentName: '',
       dob: '',
+      gender: '',
+      session: '',
       religion: '',
       fatherName: '',
       fatherPhone: '',
@@ -191,6 +197,8 @@ const AdmissionEnquiryPage: React.FC = () => {
         status: 'DRAFT',
         studentName: data.studentName,
         dateOfBirth: new Date(data.dob).toISOString(),
+        gender: data.gender,
+        session: data.session,
         religion: data.religion,
         fatherName: data.fatherName,
         fatherPhone: data.fatherPhone,
@@ -548,6 +556,35 @@ const AdmissionEnquiryPage: React.FC = () => {
                       )}
                     </div>
 
+                    {/* Gender */}
+                    <div>
+                      <label className={labelClass}>Gender *</label>
+                      <div className="relative">
+                        <Controller
+                          control={control}
+                          name="gender"
+                          render={({ field }) => (
+                            <select {...field} className={selectClass}>
+                              <option value="">Select gender</option>
+                              {GENDER_OPTIONS.map((gender) => (
+                                <option key={gender} value={gender}>
+                                  {gender}
+                                </option>
+                              ))}
+                            </select>
+                          )}
+                        />
+                        <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+                          <svg className="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                          </svg>
+                        </div>
+                      </div>
+                      {errors.gender && (
+                        <p className={errorClass}>{errors.gender.message}</p>
+                      )}
+                    </div>
+
                     {/* Religion */}
                     <div>
                       <label className={labelClass}>Religion *</label>
@@ -578,6 +615,35 @@ const AdmissionEnquiryPage: React.FC = () => {
                       </div>
                       {errors.religion && (
                         <p className={errorClass}>{errors.religion.message}</p>
+                      )}
+                    </div>
+
+                    {/* Session */}
+                    <div>
+                      <label className={labelClass}>Session *</label>
+                      <div className="relative">
+                        <Controller
+                          control={control}
+                          name="session"
+                          render={({ field }) => (
+                            <select {...field} className={selectClass}>
+                              <option value="">Select session</option>
+                              {ADMISSION_SESSIONS.map((session) => (
+                                <option key={session.value} value={session.value}>
+                                  {session.label}
+                                </option>
+                              ))}
+                            </select>
+                          )}
+                        />
+                        <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+                          <svg className="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                          </svg>
+                        </div>
+                      </div>
+                      {errors.session && (
+                        <p className={errorClass}>{errors.session.message}</p>
                       )}
                     </div>
 
